@@ -1,0 +1,38 @@
+{
+  "name": "nestjourney-ts-package",
+  "version": "0.1.0",
+  "description": "A minimal TypeScript package template (Node + ESM) ready for GitHub.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p . && node ./scripts/build-cjs.mjs",
+    "clean": "rimraf dist || rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "typescript",
+    "template",
+    "node",
+    "esm",
+    "cjs"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.5.4"
+  }
+}
